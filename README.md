@@ -18,29 +18,24 @@ The application code and scaffolding are provided. Your job is to complete the D
 
 # Project Overview
 
-<!-- Briefly describe what this application does in your own words.
-     What problem does it solve? What does a user interact with? -->
+This lab turns a ticket tracking application into a three-tier Docker setup. I connect to Apache, Apache sends the request to Flask, and Flask talks to MariaDB to get or save the ticket data. The point of the lab is to practice putting each part of an application into its own container and using Docker Compose to make them work together.
 
 # Prerequisites
 
-<!-- List what needs to be installed or configured on the VM before this lab
-     will work. Include Docker, Docker Compose, and anything else required. -->
+Before starting the lab, Docker and Docker Compose need to be installed on the VM. The VM also needs internet access so it can download the Docker images. I also need to create a .env file before running the project.
 
 # Getting Started
 
-<!-- Explain how a new teammate would bring this stack up from a fresh clone.
-     Walk through every command they need to run, in order. -->
+First, clone the repository and move into the folder. Then copy .env.example to .env and fill in the database passwords. After that, run docker-compose up --build to build and start the containers. Once it finishes, go to http://<VM-IP> in a browser to see the application. If I want to stop everything, I can run docker-compose down. If I want to completely clear the database and start over, I can use docker-compose down -v.
 
 # Configuration
 
-<!-- Explain the .env file: what it is, what variables it contains,
-     and what a teammate needs to provide that is not in this repository. -->
+The .env file stores the database settings and passwords that the project needs. It includes the database name, database user, database password, and the MariaDB root password. Since it has passwords in it, it should stay in .gitignore and not be uploaded to GitHub.
 
 # Verification
 
-<!-- Describe how to confirm the stack is running correctly.
-     Reference the check script and what a passing run looks like. -->
+I can check that everything is running by using docker-compose ps. The db and app containers should say healthy, and the web container should say up. I can also test the project in a browser. Going to http://<VM-IP> should open the page, /health should return a healthy message, and /api/tickets should show the ticket list. The easiest way to test everything is to run ./check-lab.sh. If everything is working correctly, it should say 9 passed, 0 failed.
 
 # Feedback (Optional)
 
-<!-- Do you have any feedback you would like to give us after completing this lab? What are some things you enjoyed? What about others that you felt was lackluster? Or maybe there was something that we missed that you'd love for us to touch on! This will help us improve the INET 4031 lab experience. We appreciate everything we can get!  -->
+N/A
