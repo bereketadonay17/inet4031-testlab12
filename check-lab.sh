@@ -22,7 +22,7 @@ check() {
 get_health() {
     local service="$1"
     local cid
-    cid=$(docker compose ps -q "$service" 2>/dev/null)
+    cid=$(docker-compose ps -q "$service" 2>/dev/null)
     if [ -z "$cid" ]; then
         echo "not_found"
         return
@@ -44,17 +44,17 @@ for service in db app; do
         check "$service is healthy" "pass"
     else
         check "$service is healthy (current: $STATUS)" "fail" \
-            "Run 'docker compose ps' and 'docker compose logs $service' to investigate."
+            "Run 'docker-compose ps' and 'docker-compose logs $service' to investigate."
     fi
 done
 
 # web has no HEALTHCHECK — just confirm it is running
-WEB_CID=$(docker compose ps -q web 2>/dev/null)
+WEB_CID=$(docker-compose ps -q web 2>/dev/null)
 if [ -n "$WEB_CID" ]; then
     check "web is running (no healthcheck expected)" "pass"
 else
     check "web is running (current: not_found)" "fail" \
-        "Run 'docker compose ps' and 'docker compose logs web' to investigate."
+        "Run 'docker-compose ps' and 'docker-compose logs web' to investigate."
 fi
 echo ""
 
@@ -65,7 +65,7 @@ if [[ "$HTTP_CODE" =~ ^(200|301|302|403|404)$ ]]; then
     check "Apache responds on port 80 (HTTP $HTTP_CODE)" "pass"
 else
     check "Apache responds on port 80 (got: ${HTTP_CODE:-no response})" "fail" \
-        "Check 'docker compose logs web'. Confirm port 80 is mapped in docker-compose.yml."
+        "Check 'docker-compose logs web'. Confirm port 80 is mapped in docker-compose.yml."
 fi
 echo ""
 
@@ -80,7 +80,7 @@ exit(0 if data.get('status') == 'healthy' else 1)
     check "/health returns {status: healthy}" "pass"
 else
     check "/health returns {status: healthy}" "fail" \
-        "Got: $HEALTH_RESP -- Run 'docker compose logs app' to check Flask startup errors."
+        "Got: $HEALTH_RESP -- Run 'docker-compose logs app' to check Flask startup errors."
 fi
 echo ""
 
@@ -98,7 +98,7 @@ if [ $? -eq 0 ]; then
     check "GET /api/tickets returns a JSON array ($TICKET_COUNT ticket(s))" "pass"
 else
     check "GET /api/tickets returns a JSON array" "fail" \
-        "Got: $TICKETS_RESP -- Check 'docker compose logs app'."
+        "Got: $TICKETS_RESP -- Check 'docker-compose logs app'."
 fi
 
 # POST /api/tickets
@@ -151,8 +151,8 @@ if [ "$FAIL" -eq 0 ]; then
 else
     echo "Some checks failed. Review the hints above and recheck before submitting."
     echo "Your best debugging tools:"
-    echo "  docker compose ps"
-    echo "  docker compose logs <service>"
+    echo "  docker-compose ps"
+    echo "  docker-compose logs <service>"
     echo "  docker inspect <container_id>"
 fi
 echo ""
